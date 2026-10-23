@@ -1,0 +1,3 @@
+import {headers} from 'next/headers';
+import SiteHeader from '../site-header';
+export default async function BlogShell({children,admin=false}:{children:React.ReactNode;admin?:boolean}){const path=(await headers()).get('x-site-path')||'/';const pagePath=['/about-us','/contact-us','/dmca','/terms-and-conditions'].includes(path)?path:'/';return <><SiteHeader pagePath={pagePath}/>{admin&&<div className="wrap"><a className="button secondary" href="/admin/blog">Blog admin</a></div>}{children}<footer className="blog-footer wrap"><a href="/">? Back to Density Matrix</a><span>Thoughtful stories. Room for reflection.</span></footer></>;}

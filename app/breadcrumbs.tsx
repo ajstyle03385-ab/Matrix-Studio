@@ -1,0 +1,3 @@
+import { headers } from 'next/headers';
+import { SITE_URL,serializeJsonLd } from '@/lib/seo';
+export default async function Breadcrumbs({title,path}:{title:string;path:string}){return <><nav className="page-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav><script nonce={(await headers()).get('x-nonce')||undefined} type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:SITE_URL+'/'},{'@type':'ListItem',position:2,name:title,item:SITE_URL+path}]})}}/></>;}

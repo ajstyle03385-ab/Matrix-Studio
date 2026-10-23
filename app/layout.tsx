@@ -1,0 +1,14 @@
+import { headers } from 'next/headers';
+import type { Metadata } from 'next';
+import { canIndex, SITE_URL, pageMetadata } from '@/lib/seo';
+import './globals.css';
+import './reading-polish.css';
+export const metadata: Metadata = {
+ metadataBase: new URL(SITE_URL),
+ ...pageMetadata('Density Matrix - Destiny Matrix Calculator', 'Calculate your destiny matrix from your birth date and explore symbolic numerology, compatibility readings and practical guides.', '/'),
+ alternates: undefined,
+ robots: { index: canIndex, follow: canIndex },
+ icons: { icon: '/favicon.svg' },
+ verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+};
+export default async function Layout({children}:{children:React.ReactNode}){const requestHeaders=await headers();const nonce=requestHeaders.get('x-nonce')||undefined;const locale=requestHeaders.get('x-site-locale')==='es'?'es':'en';return <html lang={locale}><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link nonce={nonce} rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Libre+Caslon+Display&display=swap"/></head><body>{children}</body></html>;}

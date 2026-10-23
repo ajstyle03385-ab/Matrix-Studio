@@ -1,0 +1,10 @@
+import { headers } from 'next/headers';
+import Studio from './studio';
+import HomeGuide from './home-guide';
+import { isBlogAdmin } from '@/lib/blog-auth';
+import { getChatGPTUser } from './chatgpt-auth';
+import { getHomeGuide } from '@/lib/home-guide-server';
+import { SITE_URL, pageMetadata, serializeJsonLd } from '@/lib/seo';
+export const dynamic='force-dynamic';
+export async function generateMetadata(){const guide=await getHomeGuide();return pageMetadata(`${guide.title} - Density Matrix`, guide.excerpt, '/', guide.coverImage);}
+export default async function Page(){const [user,admin,guide]=await Promise.all([getChatGPTUser(),isBlogAdmin(),getHomeGuide()]);return <><script nonce={(await headers()).get('x-nonce')||undefined} type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':SITE_URL+'/#website',name:'Density Matrix',url:SITE_URL+'/',description:guide.excerpt,inLanguage:'en',publisher:{'@id':SITE_URL+'/#organization'}},{'@type':'Organization','@id':SITE_URL+'/#organization',name:'Density Matrix',url:SITE_URL+'/',email:'gokuzeus44@gmail.com'}]})}}/><Studio signedIn={!!user} blogAdmin={admin} homeTitle={guide.title} homeDescription={guide.excerpt}><HomeGuide admin={admin}/></Studio></>;}
