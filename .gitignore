@@ -63,3 +63,5 @@ next-env.d.ts
 
 # Generated TypeScript build cache
 *.tsbuildinfo
+
+!.env.example

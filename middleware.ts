@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {READER_COOKIE,READER_LIFETIME,readerId,newReaderSession} from './lib/reader-session';
 import { canonicalPath, createRateLimiter, sameOrigin, securityHeaders } from './lib/security';
 const allow=createRateLimiter();
-export function middleware(request:NextRequest) {
+export async function middleware(request:NextRequest) {
   const url=new URL(request.url), path=url.pathname;
   const development=process.env.NODE_ENV!=='production';
   const nonce=btoa(crypto.randomUUID());
@@ -18,7 +19,8 @@ export function middleware(request:NextRequest) {
   const sensitive=path==='/api/calculate'||path.startsWith('/api/admin/')||path==='/api/reports';
   if(sensitive && request.method!=='OPTIONS'){
     // CF-Connecting-IP is trusted only when the origin is behind the Cloudflare edge.
-    const key=(request.headers.get('cf-connecting-ip')||'local')+':'+(path.startsWith('/api/admin/')?'admin':path);
+    const ip=process.env.VERCEL?request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim():request.headers.get('cf-connecting-ip');
+    const key=(ip||'local')+':'+(path.startsWith('/api/admin/')?'admin':path);
     if(!allow(key,path==='/api/calculate'?30:60))return finish(NextResponse.json({error:'Too many requests. Please try again in a minute.'},{status:429,headers:{'Retry-After':'60'}}));
   }
   if(['GET','HEAD'].includes(request.method)){
@@ -27,6 +29,16 @@ export function middleware(request:NextRequest) {
   }
   const headers=new Headers(request.headers);
   headers.set('x-nonce',nonce);headers.set('x-site-path',path);headers.set('x-site-locale',path==='/es'||path.startsWith('/es/')?'es':'en');headers.set('content-security-policy',policy['Content-Security-Policy']);
-  return finish(NextResponse.next({request:{headers}}));
+  let readerToken:string|null=null;
+  if(!await readerId(request.cookies.get(READER_COOKIE)?.value)){
+    readerToken=await newReaderSession();
+    if(readerToken){
+      const pairs=(request.headers.get('cookie')||'').split(';').map(s=>s.trim()).filter(s=>s&&!s.startsWith(READER_COOKIE+'='));
+      headers.set('cookie',[...pairs,`${READER_COOKIE}=${readerToken}`].join('; '));
+    }
+  }
+  const response=NextResponse.next({request:{headers}});
+  if(readerToken)response.cookies.set(READER_COOKIE,readerToken,{httpOnly:true,sameSite:'lax',secure:url.protocol==='https:',path:'/',maxAge:READER_LIFETIME});
+  return finish(response);
 }
 export const config={matcher:['/((?!_next/|assets/|@|node_modules/|api/blog/media/|favicon\\.|.*\\.(?:css|js|svg|png|jpg|jpeg|webp|woff2)$).*)']};

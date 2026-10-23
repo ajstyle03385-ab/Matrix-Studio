@@ -1,3 +1,5 @@
+Current deployment target: Vercel. Follow [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md). The Cloudflare preview commands below are historical and do not apply to the current default scripts.
+
 # Matrix Studio — VS Code setup
 
 Latest source export: 13 October 2026.

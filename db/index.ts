@@ -1,13 +1,14 @@
-import { env } from "cloudflare:workers";
-import { drizzle } from "drizzle-orm/d1";
-import * as schema from "./schema";
-
-export function getDb() {
-  if (!env.DB) {
-    throw new Error(
-      "Cloudflare D1 binding `DB` is unavailable. Set the `d1` field in .openai/hosting.json to `DB` or let your control plane inject the real binding values before using the database."
-    );
-  }
-
-  return drizzle(env.DB, { schema });
+import { createClient, type Client } from '@libsql/client';
+import { drizzle } from 'drizzle-orm/libsql';
+import * as schema from './schema';
+let client:Client|undefined;
+export function getDatabaseClient(){
+ if(!client){
+  const url=process.env.TURSO_DATABASE_URL;
+  if(!url)throw new Error('Connect a Turso database and set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN.');
+  if(process.env.VERCEL && (!url.startsWith('libsql://')&&!url.startsWith('https://')))throw new Error('Vercel requires a remote database URL.');
+  client=createClient({url,authToken:process.env.TURSO_AUTH_TOKEN});
+ }
+ return client;
 }
+export function getDb(){return drizzle(getDatabaseClient(),{schema});}

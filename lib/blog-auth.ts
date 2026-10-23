@@ -1,5 +1,5 @@
 import { sameOrigin } from './security';
-import { env } from 'cloudflare:workers';
+const env=process.env;
 import { cookies } from 'next/headers';
 import { verifySession } from './admin-crypto';
 export const ADMIN_COOKIE='matrix_admin';

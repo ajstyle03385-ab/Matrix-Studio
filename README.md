@@ -1,3 +1,5 @@
+For Vercel deployment, follow [DEPLOY-VERCEL.md](DEPLOY-VERCEL.md). The default scripts now run standard Next.js; older Cloudflare setup below is retained for reference.
+
 # Matrix Studio
 
 Private first release of a numerology platform inspired by the functional scope of matrix-destiny.com. Working brand, original UI and original interpretation content.
