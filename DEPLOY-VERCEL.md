@@ -29,7 +29,7 @@ On Vercel, personal readings are attached to a signed HttpOnly browser cookie, n
 
 Redeploy after connecting storage and environment variables. Check `/admin/login`, save/publish an author profile, create an article selecting that author, upload a cover, and reload the public article. Then create and save a calculator reading and verify it reappears in the same browser. Never treat a successful build alone as verification of live storage.
 
-Keep `SEO_INDEXABLE=false` while testing. Keep `NEXT_PUBLIC_SITE_URL` set to the canonical production origin (currently `https://yoursmatrixdestiny.com`). You can test using Vercel's generated URL before connecting that domain.
+Vercel Preview deployments remain noindex automatically. Use `SEO_NOINDEX=true` for a private Production test; remove that opt-out for the public launch. Keep `NEXT_PUBLIC_SITE_URL` set to the canonical production origin (currently `https://www.yoursmatrixdestiny.com`). You can test using Vercel's generated URL before connecting that domain.
 
 ## 5. Attach the domain later
 

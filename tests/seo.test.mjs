@@ -9,7 +9,8 @@ function moduleUrl(code) {
  return 'data:text/javascript;base64,'+Buffer.from(compiled).toString('base64');
 }
 const guideUrl=moduleUrl(source('../lib/home-guide.ts'));
-const seoUrl=moduleUrl(source('../lib/seo.ts').replace("'./home-guide'",JSON.stringify(guideUrl)));
+const policyUrl=moduleUrl(source('../lib/indexing-policy.ts'));
+const seoUrl=moduleUrl(source('../lib/seo.ts').replace("'./indexing-policy'",JSON.stringify(policyUrl)).replace("'./home-guide'",JSON.stringify(guideUrl)));
 const seo=await import(seoUrl);
 
 test('article metadata resolves canonical and uploaded cover image to the same origin',()=>{
@@ -40,4 +41,14 @@ test('production crawler policy keeps article images accessible and staging clos
 test('translated public pages have reciprocal language alternatives and self canonicals',()=>{
  for(const path of seo.translatedPaths){const english=seo.pageMetadata('English','English description',path);const esPath='/es'+(path==='/'?'':path);const spanish=seo.pageMetadata('Spanish','Spanish description',esPath);assert.deepEqual(english.alternates.languages,spanish.alternates.languages);assert.equal(spanish.alternates.canonical,seo.SITE_URL+esPath);assert.equal(spanish.openGraph.locale,'es_ES');}
  assert.equal(seo.pageMetadata('Post','Original editorial content','/blog/example').alternates.languages,undefined);
+});
+
+const {searchIndexingAllowed}=await import(policyUrl);
+test('public Vercel production is indexable while previews, dev and explicit opt-outs stay private',()=>{
+ assert.equal(searchIndexingAllowed({NODE_ENV:'production',VERCEL_ENV:'production'}),true);
+ assert.equal(searchIndexingAllowed({NODE_ENV:'production',VERCEL_ENV:'preview',SEO_INDEXABLE:'true'}),false);
+ assert.equal(searchIndexingAllowed({NODE_ENV:'development',SEO_INDEXABLE:'true'}),false);
+ assert.equal(searchIndexingAllowed({NODE_ENV:'production',VERCEL_ENV:'production',SEO_NOINDEX:'true'}),false);
+ assert.equal(searchIndexingAllowed({NODE_ENV:'production',VERCEL_ENV:'production',SEO_INDEXABLE:'false'}),false);
+ assert.equal(searchIndexingAllowed({NODE_ENV:'production'}),false);
 });

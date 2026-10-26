@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { SITE_URL } from './home-guide';
 export { SITE_URL };
 export const SITE_NAME = 'Density Matrix';
-export const canIndex = process.env.NODE_ENV === 'production' && process.env.SEO_INDEXABLE === 'true' && process.env.SEO_NOINDEX !== 'true';
+import { searchIndexingAllowed } from './indexing-policy';
+export const canIndex = searchIndexingAllowed(process.env);
 
 export const translatedPaths=['/','/about-us','/contact-us','/dmca','/terms-and-conditions'];
 export function pageMetadata(title: string, description: string, path: string, image?: string): Metadata {

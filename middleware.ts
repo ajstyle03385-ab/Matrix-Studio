@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {READER_COOKIE,READER_LIFETIME,readerId,newReaderSession} from './lib/reader-session';
 import { canonicalPath, createRateLimiter, sameOrigin, securityHeaders } from './lib/security';
+import { searchIndexingAllowed } from './lib/indexing-policy';
 const allow=createRateLimiter();
 export async function middleware(request:NextRequest) {
   const url=new URL(request.url), path=url.pathname;
@@ -12,7 +13,7 @@ export async function middleware(request:NextRequest) {
     // HTML includes request-specific nonces and, on some pages, account controls.
     // Public immutable assets are excluded by the matcher and retain their caching.
     response.headers.set('Cache-Control','private, no-store');
-    if(path.startsWith('/api/')||path.startsWith('/admin')||path==='/author'||process.env.SEO_INDEXABLE!=='true'||process.env.SEO_NOINDEX==='true'||development)response.headers.set('X-Robots-Tag','noindex, nofollow');
+    if(path.startsWith('/api/')||path.startsWith('/admin')||path==='/author'||!searchIndexingAllowed(process.env))response.headers.set('X-Robots-Tag','noindex, nofollow');
     return response;
   };
   if(!['GET','HEAD','OPTIONS'].includes(request.method)&&!sameOrigin(request))return finish(NextResponse.json({error:'Invalid request origin.'},{status:403}));

@@ -1,6 +1,6 @@
 import type { PostInput } from './blog-policy';
 export const HOME_GUIDE_SLUG='homepage-calculator-guide';
-const configuredSiteUrl=new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://yoursmatrixdestiny.com');
+const configuredSiteUrl=new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yoursmatrixdestiny.com');
 if(!['http:','https:'].includes(configuredSiteUrl.protocol)||configuredSiteUrl.username||configuredSiteUrl.password)throw new Error('NEXT_PUBLIC_SITE_URL must be an HTTP(S) URL without credentials.');
 export const SITE_URL = configuredSiteUrl.origin;
 export const defaultHomeGuide:PostInput={
