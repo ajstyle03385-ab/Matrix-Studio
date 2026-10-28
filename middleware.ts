@@ -8,11 +8,12 @@ export async function middleware(request:NextRequest) {
   const development=process.env.NODE_ENV!=='production';
   const nonce=btoa(crypto.randomUUID());
   const policy=securityHeaders(nonce,development);
+  const crawlerMeta=path==='/robots.txt'||path==='/sitemap.xml';
   const finish=(response:NextResponse)=>{
     for(const [name,value] of Object.entries(policy))response.headers.set(name,value);
     // HTML includes request-specific nonces and, on some pages, account controls.
     // Public immutable assets are excluded by the matcher and retain their caching.
-    response.headers.set('Cache-Control','private, no-store');
+    response.headers.set('Cache-Control',crawlerMeta&&searchIndexingAllowed(process.env)?'public, max-age=3600':'private, no-store');
     if(path.startsWith('/api/')||path.startsWith('/admin')||path==='/author'||!searchIndexingAllowed(process.env))response.headers.set('X-Robots-Tag','noindex, nofollow');
     return response;
   };
@@ -31,7 +32,7 @@ export async function middleware(request:NextRequest) {
   const headers=new Headers(request.headers);
   headers.set('x-nonce',nonce);headers.set('x-site-path',path);headers.set('x-site-locale',path==='/es'||path.startsWith('/es/')?'es':'en');headers.set('content-security-policy',policy['Content-Security-Policy']);
   let readerToken:string|null=null;
-  if(!await readerId(request.cookies.get(READER_COOKIE)?.value)){
+  if(!crawlerMeta && !await readerId(request.cookies.get(READER_COOKIE)?.value)){
     readerToken=await newReaderSession();
     if(readerToken){
       const pairs=(request.headers.get('cookie')||'').split(';').map(s=>s.trim()).filter(s=>s&&!s.startsWith(READER_COOKIE+'='));

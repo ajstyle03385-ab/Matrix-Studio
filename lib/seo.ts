@@ -13,11 +13,11 @@ export function pageMetadata(title: string, description: string, path: string, i
   const englishPath=spanish?(path.slice(3)||'/'):path;
   const languages=translatedPaths.includes(englishPath)?{en:new URL(englishPath,SITE_URL).href,es:new URL('/es'+(englishPath==='/'?'':englishPath),SITE_URL).href,'x-default':new URL(englishPath,SITE_URL).href}:undefined;
   const url = new URL(path, SITE_URL).href;
-  const images = image ? [{ url: new URL(image, SITE_URL).href }] : undefined;
+  const images = [image ? { url: new URL(image, SITE_URL).href } : { url: new URL('/logo-512.png', SITE_URL).href, width: 512, height: 512, alt: SITE_NAME }];
   return {
     title, description, alternates: { canonical: url, languages },
     openGraph: { type: 'website', title, description, url, siteName: SITE_NAME, locale: spanish?'es_ES':'en_US', images },
-    twitter: { card: image ? 'summary_large_image' : 'summary', title, description, images: images?.map(item => item.url) },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title, description, images: images.map(item => item.url) },
   };
 }
 

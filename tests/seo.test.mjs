@@ -19,6 +19,9 @@ test('article metadata resolves canonical and uploaded cover image to the same o
  assert.equal(m.openGraph.url,m.alternates.canonical);
  assert.equal(m.openGraph.images[0].url,seo.SITE_URL+'/api/blog/media/example');
  assert.equal(m.twitter.card,'summary_large_image');
+ const home=seo.pageMetadata('Home','Home description','/');
+ assert.equal(home.openGraph.images[0].url,seo.SITE_URL+'/logo-512.png');
+ assert.equal(home.twitter.card,'summary');
 });
 test('editable schema content cannot break out of its JSON script element',()=>{
  const value={headline:'</script><script>alert("x")</script> & example'};
