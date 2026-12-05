@@ -1,7 +1,7 @@
 import type { Messages } from './en';
 export const es:Messages={
  language:'Español',
- navigation:{blog:'Blog (English)',contact:'Contacto',about:'Quiénes somos',dmca:'DMCA',terms:'Términos y condiciones',open:'Abrir menú',close:'Cerrar menú',home:'Inicio de Your Matrix Destiny',readings:'Mis lecturas'},
+ navigation:{guides:'Guías (English)',blog:'Blog (English)',contact:'Contacto',about:'Quiénes somos',dmca:'DMCA',terms:'Términos y condiciones',open:'Abrir menú',close:'Cerrar menú',home:'Inicio de Your Matrix Destiny',readings:'Mis lecturas'},
  calculator:{personal:'Personal',compatibility:'Compatibilidad',child:'Infantil',name:'Nombre',dob:'Fecha de nacimiento',age:'Edad (años)',calculate:'Calcular mi matriz',calculating:'Creando tu lectura…',intro:'Introduce tus datos para crear una lectura personal.'},
 };
 // Original Spanish editorial translations. Numbers and formulas stay in matrix.ts.

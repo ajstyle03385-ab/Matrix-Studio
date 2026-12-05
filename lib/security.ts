@@ -7,7 +7,7 @@ export function sameOrigin(request: Request) {
 export function canonicalPath(path: string) {
   // Normalize public page paths only; never rewrite case-sensitive asset IDs.
   if (/^\/es(?:\/(?:about-us|contact-us|dmca|terms-and-conditions))?\/*$/i.test(path))return path.toLowerCase().replace(/\/+$/, '');
-  if (!/^\/(?:blog(?:\/[a-z0-9-]+)?|about-us|contact-us|dmca|terms-and-conditions|privacy-policy|author(?:\/[a-z0-9-]+)?)\/*$/i.test(path)) return path;
+  if (!/^\/(?:blog(?:\/[a-z0-9-]+)?|about-us|contact-us|dmca|terms-and-conditions|privacy-policy|guides(?:\/[a-z0-9-]+)?|author(?:\/[a-z0-9-]+)?)\/*$/i.test(path)) return path;
   return path.toLowerCase().replace(/\/+$/, '');
 }
 export function securityHeaders(nonce: string, development: boolean): Record<string,string> {

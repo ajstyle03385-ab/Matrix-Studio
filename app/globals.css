@@ -28,3 +28,8 @@
 
 /* Scrollable editorial tables preserve readable columns on small screens. */
 .article-table-scroll{max-width:100%;overflow-x:auto;margin:28px 0;border:1px solid var(--line);border-radius:8px}.article-table-scroll:focus-visible{outline:2px solid var(--plum);outline-offset:3px}.article-body .article-table-scroll table{border-collapse:collapse;width:100%;min-width:460px;text-align:left;font-size:14px;line-height:1.7}.article-body .article-table-scroll th,.article-body .article-table-scroll td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal}.article-body .article-table-scroll th{background:#eee6ef;font-weight:600;color:var(--plum)}.article-body .article-table-scroll tr:last-child td{border-bottom:0}
+
+.home-guides{margin-top:48px;margin-bottom:8px}
+.home-guides ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.home-guides a{display:inline-block;padding:9px 16px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:15px;opacity:.85}
+.home-guides a:hover{opacity:1}

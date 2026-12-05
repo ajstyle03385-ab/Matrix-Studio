@@ -5,13 +5,13 @@ import { Bookmark, Menu, X } from 'lucide-react';
 
 const labels=getMessages('en').navigation;
 export const siteLinks = [
-  ['/blog', labels.blog], ['/contact-us', labels.contact], ['/about-us', labels.about],
+  ['/guides', labels.guides], ['/blog', labels.blog], ['/contact-us', labels.contact], ['/about-us', labels.about],
   ['/dmca', labels.dmca], ['/terms-and-conditions', labels.terms],
 ] as const;
 
 export default function SiteHeader({onHome, onReadings,locale='en',pagePath='/'}:{onHome?:()=>void;onReadings?:()=>void;locale?:Locale;pagePath?:string}) {
   const labels=getMessages(locale).navigation;
-  const links=[['/blog',labels.blog],['/contact-us',labels.contact],['/about-us',labels.about],['/dmca',labels.dmca],['/terms-and-conditions',labels.terms]];
+  const links=[['/guides',labels.guides],['/blog',labels.blog],['/contact-us',labels.contact],['/about-us',labels.about],['/dmca',labels.dmca],['/terms-and-conditions',labels.terms]];
   const [open,setOpen]=useState(false);
   const header=useRef<HTMLElement>(null);
   const toggle=useRef<HTMLButtonElement>(null);
