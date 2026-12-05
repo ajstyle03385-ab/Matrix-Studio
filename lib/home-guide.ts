@@ -17,7 +17,7 @@ My suggestion is to treat each prompt as an invitation to think. A number cannot
 
 On this website, a destiny matrix is a symbolic numerology diagram built from a birth date. The calculator places values from 1 to 22 around a center. Each number connects to an editorial theme, a question, and a suggested activity.
 
-The current method has the version name **studio-draft-v1**. It is a documented draft, not a claim that this calculator matches every other numerology service. The site's interpretations support reflection; they do not establish predictions, personality assessments, or health measurements.
+The calculator uses a fully documented method. That is not a claim that this calculator matches every other numerology service. The site's interpretations support reflection; they do not establish predictions, personality assessments, or health measurements.
 
 You may encounter the terms destiny matrix chart, matrix of destiny calculator, and birth date numerology. Here, those phrases describe the subject of this guide. This guide explains how those ideas appear in the calculator you can use on this page.
 
@@ -84,7 +84,7 @@ Repeated numbers can lead you to related topics. They do not make a prediction m
 
 The useful features are concrete: three reading modes, visible chart positions, original questions, saved readings, and chart export. The worked arithmetic gives you something to check instead of asking you to accept an unexplained result.
 
-The limitations matter just as much. The formula remains a draft. The age labels are illustrative, and the energy map uses provisional symbolic associations. Neither provides a validated forecast or a measurement of health.
+The limitations matter just as much. The formula is this site's own method, so results can differ from other calculators. The age labels are illustrative, and the energy map uses provisional symbolic associations. Neither provides a validated forecast or a measurement of health.
 
 Your Matrix Destiny makes the calculation method visible so you can follow each step. My editorial recommendation is to judge the tool by whether its questions help you reflect clearly. Do not confuse repeatable arithmetic with evidence for a prediction.
 
@@ -100,7 +100,7 @@ Check the date fields carefully and use the displayed controls. You can read thi
 
 ### Is the Destiny Matrix Calculator free?
 
-The current preview allows draft calculations without payment. Paid packages and checkout are not active. Access to the review site remains separate from payment.
+Yes. Every reading on this site is free, with no sign-up needed. Paid packages are not available yet.
 
 ### Does changing my name change my destiny matrix?
 
