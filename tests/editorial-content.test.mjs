@@ -29,8 +29,8 @@ test('homepage renders two real tables and nine FAQs within the content brief', 
   assert.equal((html.match(/<table>/g) || []).length, 2);
   assert.equal((html.match(/<h3>/g) || []).length, 9);
   assert.ok(guide.content.split(/\s+/).length >= 1500);
-  assert.equal((guide.content.match(/Density Matrix/g) || []).length, 6);
-  assert.ok(`${guide.title} - Density Matrix`.length < 60);
+  assert.equal((guide.content.match(/Your Matrix Destiny/g) || []).length, 6);
+  assert.ok(`${guide.title} - Your Matrix Destiny`.length < 60);
   assert.ok(guide.excerpt.startsWith('Watch'));
   assert.ok(guide.excerpt.length < 155);
   assert.equal(baseMatrix('1992-06-15').center, 12);

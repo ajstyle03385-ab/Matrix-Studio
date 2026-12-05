@@ -10,8 +10,8 @@ const googleVerifications = Array.from(new Set([
 ]));
 export const metadata: Metadata = {
  metadataBase: new URL(SITE_URL),
- applicationName: 'Density Matrix',
- ...pageMetadata('Density Matrix - Destiny Matrix Calculator', 'Calculate your destiny matrix from your birth date and explore symbolic numerology, compatibility readings and practical guides.', '/'),
+ applicationName: 'Your Matrix Destiny',
+ ...pageMetadata('Your Matrix Destiny - Destiny Matrix Calculator', 'Calculate your destiny matrix from your birth date and explore symbolic numerology, compatibility readings and practical guides.', '/'),
  alternates: undefined,
  robots: { index: canIndex, follow: canIndex },
  icons: { icon: [{url:'/favicon.ico',sizes:'32x32 48x48 96x96',type:'image/x-icon'},{url:'/favicon-96x96.png',sizes:'96x96',type:'image/png'},{url:'/favicon.svg',type:'image/svg+xml'}], shortcut: [{url:'/favicon.ico',type:'image/x-icon'}], apple: [{url:'/apple-touch-icon.png',sizes:'180x180',type:'image/png'}] },

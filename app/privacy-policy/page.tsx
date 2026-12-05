@@ -1,0 +1,15 @@
+import Breadcrumbs from '../breadcrumbs';
+import BlogShell from '../blog/blog-shell';
+import { pageMetadata } from '@/lib/seo';
+export const metadata=pageMetadata("Privacy Policy | Your Matrix Destiny","How Your Matrix Destiny handles the names and birth dates you enter, saved readings, cookies and third-party services.",'/privacy-policy');
+const sections=[
+ ["What you enter", "To calculate a chart, the calculator sends the name and birth date you type (and, for compatibility readings, the second person's name and birth date) to our server. The name only labels your reading; the chart is calculated from the date. We do not ask for your email address, birthplace, time of birth or payment details to use the calculator."],
+ ["Readings you do not save", "If you calculate a reading without saving it, we do not store it in our database. Our hosting provider may keep standard technical request logs (such as IP address, browser type and time of request) for security and operations."],
+ ["Saved readings", "When you choose to save a reading, we store the details you entered and the calculated result in our database, linked to an anonymous browser identifier. You can delete any saved reading from your collection at any time, and it is then removed from the database."],
+ ["Cookies", "We use one functional cookie, matrix_reader, to recognise your browser so it can show the readings you saved. It is signed, HttpOnly, contains no personal details and lasts up to one year. Clearing your cookies removes access to that browser's collection. Site administrators also receive a separate sign-in cookie. We do not use advertising or analytics cookies."],
+ ["Third-party services", "The website is hosted on Vercel. Saved readings and articles are stored in a Turso database, and article images in Vercel Blob storage. Fonts are loaded from Google Fonts, which receives your IP address when the page loads. These providers process data on our behalf to run the website."],
+ ["Children", "The child reading mode is meant to be used by a parent or guardian. Please do not enter a child's details unless you are responsible for them."],
+ ["Your choices", "You can use the calculator without saving anything. You can delete saved readings yourself, or contact us through the Contact Us page to ask about or request removal of information connected to you."],
+ ["Changes", "We will update this page if the way we handle information changes. Readings and interpretations are for personal reflection only, as described in our Terms & Conditions."],
+];
+export default function Page(){return <BlogShell><main className="info-page wrap"><Breadcrumbs title="Privacy Policy" path="/privacy-policy"/><p className="eyebrow">YOUR MATRIX DESTINY</p><h1>Privacy Policy</h1><p className="info-intro">What happens to the details you enter.</p><div className="info-content">{sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</div><a className="button secondary" href="/">Back to calculator</a></main></BlogShell>;}

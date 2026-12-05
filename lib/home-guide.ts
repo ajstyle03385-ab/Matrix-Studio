@@ -6,10 +6,10 @@ export const SITE_URL = configuredSiteUrl.origin;
 export const defaultHomeGuide:PostInput={
  title:'Destiny Matrix Calculator: Date Guide',slug:HOME_GUIDE_SLUG,
  excerpt:'Watch how the Destiny Matrix Calculator turns your birth date into a symbolic chart. Explore personal, compatibility and child reading guides.',
- category:'Destiny matrix guide',author:'Density Matrix',coverImage:'',coverAlt:'',status:'draft',
+ category:'Destiny matrix guide',author:'Your Matrix Destiny',coverImage:'',coverAlt:'',status:'draft',
  content:`## Destiny Matrix Calculator: understand your birth date chart
 
-What can a chart tell you about the questions you want to ask yourself? The **Destiny Matrix Calculator** at **Density Matrix** turns a birth date into a numbered diagram and offers original reflection prompts. Start with curiosity: choose a date, explore the chart, and decide which questions deserve your attention.
+What can a chart tell you about the questions you want to ask yourself? The **Destiny Matrix Calculator** at **Your Matrix Destiny** turns a birth date into a numbered diagram and offers original reflection prompts. Start with curiosity: choose a date, explore the chart, and decide which questions deserve your attention.
 
 My suggestion is to treat each prompt as an invitation to think. A number cannot establish who you are. You can accept a useful question, disagree with an interpretation, or leave a topic for another day. This guide explains the actual calculation used here, shows a worked example, and helps you choose between three reading modes.
 
@@ -32,7 +32,7 @@ You may encounter the terms destiny matrix chart, matrix of destiny calculator, 
 
 Names identify reports; the calculation uses birth dates. Changing only a name leaves the numbers unchanged. Check the complete date before calculating, especially when switching between day-first and month-first date formats.
 
-At Density Matrix, I recommend starting with one question rather than reading every topic at once. Write down a concrete example from your life, then an example that challenges the prompt. That keeps your own experience at the center of the exercise.
+At Your Matrix Destiny, I recommend starting with one question rather than reading every topic at once. Write down a concrete example from your life, then an example that challenges the prompt. That keeps your own experience at the center of the exercise.
 
 ## Personal vs compatibility vs child numerology readings
 
@@ -66,7 +66,7 @@ The following example uses the same rules as this site's calculator.
 | Bottom | 15 + 6 + 21 = 42; 4 + 2 | 6 |
 | Center | 15 + 6 + 21 + 6 = 48; 4 + 8 | 12 |
 
-Density Matrix calls number 12 **The Observer**. Its prompt asks you to consider another perspective. That label belongs to this site's reading library; it is not a universal fact about everyone born on this date.
+Your Matrix Destiny calls number 12 **The Observer**. Its prompt asks you to consider another perspective. That label belongs to this site's reading library; it is not a universal fact about everyone born on this date.
 
 Try the example yourself before entering another date. If you compare results with another service, check its reduction rule and position definitions first.
 
@@ -86,13 +86,13 @@ The useful features are concrete: three reading modes, visible chart positions, 
 
 The limitations matter just as much. The formula remains a draft. The age labels are illustrative, and the energy map uses provisional symbolic associations. Neither provides a validated forecast or a measurement of health.
 
-Density Matrix makes the calculation method visible so you can follow each step. My editorial recommendation is to judge the tool by whether its questions help you reflect clearly. Do not confuse repeatable arithmetic with evidence for a prediction.
+Your Matrix Destiny makes the calculation method visible so you can follow each step. My editorial recommendation is to judge the tool by whether its questions help you reflect clearly. Do not confuse repeatable arithmetic with evidence for a prediction.
 
 ## How can readers use the calculator in different countries?
 
 This implementation uses birth dates rather than country, birthplace, or time of birth. It applies the same formula whether you read this guide in Pakistan, India, the United Kingdom, the United States, or elsewhere.
 
-This describes the calculation, not guaranteed access in every country. The current website remains a restricted review site, so visitors need the appropriate access. The guide uses English; it does not promise a translated interface.
+This describes the calculation, not guaranteed access in every country. The guide uses English; it does not promise a translated interface.
 
 Check the date fields carefully and use the displayed controls. You can read this guide before deciding whether to create a personal or shared chart.
 
@@ -136,7 +136,7 @@ Calculation sends the supplied details to the site's server. The application add
 
 ## Destiny matrix methodology and source notes
 
-This Density Matrix guide checks product claims against the site's calculation and reading behavior. Open **Methodology** in the footer for the formula and **Build status** for current capabilities. These describe this implementation rather than an independent scientific endorsement.
+This Your Matrix Destiny guide checks product claims against the site's calculation and reading behavior. Open **Methodology** in the footer for the formula and **Build status** for current capabilities. These describe this implementation rather than an independent scientific endorsement.
 
 The [journal](/blog) contains published editorial articles. Any external research used in future guides should link directly to its source and clearly separate evidence from symbolic interpretation.
 
@@ -144,6 +144,6 @@ The [journal](/blog) contains published editorial articles. Any external researc
 
 Use the **Destiny Matrix Calculator** to explore a chart, check its arithmetic, and choose one question worth considering. Keep what helps and leave room for disagreement.
 
-Start a reading with **Density Matrix**, choose the mode that fits your purpose, and write down one small action. [Return to the calculator](/#calculator) when you are ready to begin.`
+Start a reading with **Your Matrix Destiny**, choose the mode that fits your purpose, and write down one small action. [Return to the calculator](/#calculator) when you are ready to begin.`
 };
 export function guideHeadings(content:string){return content.replace(/\r/g,'').split(/\n\s*\n/).flatMap((block,index)=>/^#{1,2} /.test(block)?[{id:`guide-section-${index}`,title:block.replace(/^#{1,2} /,'').replace(/\*\*/g,'')}]:[]);}

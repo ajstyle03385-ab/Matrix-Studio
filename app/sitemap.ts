@@ -10,5 +10,5 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  const posts=await getDb().select({slug:blogPosts.slug,updatedAt:blogPosts.updatedAt}).from(blogPosts).where(and(eq(blogPosts.status,'published'),ne(blogPosts.slug,HOME_GUIDE_SLUG)));
  const authors=await getDb().select({slug:authorProfiles.slug,updatedAt:authorProfiles.updatedAt}).from(authorProfiles).where(eq(authorProfiles.published,true));
  const localized=translatedPaths.flatMap(path=>{const en=SITE_URL+path,es=SITE_URL+'/es'+(path==='/'?'':path),languages={en,es,'x-default':en};return [{url:en,alternates:{languages}},{url:es,alternates:{languages}}];});
- return [...localized,{url:SITE_URL+'/blog'},...authors.map(a=>({url:`${SITE_URL}/author/${a.slug}`,lastModified:new Date(a.updatedAt)})),...posts.map(p=>({url:`${SITE_URL}/blog/${p.slug}`,lastModified:new Date(p.updatedAt)}))];
+ return [...localized,{url:SITE_URL+'/blog'},{url:SITE_URL+'/privacy-policy'},...authors.map(a=>({url:`${SITE_URL}/author/${a.slug}`,lastModified:new Date(a.updatedAt)})),...posts.map(p=>({url:`${SITE_URL}/blog/${p.slug}`,lastModified:new Date(p.updatedAt)}))];
 }

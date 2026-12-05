@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 // Set NEXT_PUBLIC_SITE_URL at build time when moving to a custom domain.
 import { SITE_URL } from './home-guide';
 export { SITE_URL };
-export const SITE_NAME = 'Density Matrix';
+export const SITE_NAME = 'Your Matrix Destiny';
 import { searchIndexingAllowed } from './indexing-policy';
 export const canIndex = searchIndexingAllowed(process.env);
 

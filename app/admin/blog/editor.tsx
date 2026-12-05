@@ -9,7 +9,7 @@ import ApiError from '@/app/api-error';
 import { defaultHomeGuide,HOME_GUIDE_SLUG } from '@/lib/home-guide';
 type Post=PostInput&{authorId?:string;useAuthorProfile?:boolean;id:string;createdAt:number;updatedAt:number;publishedAt:number|null;revision:number};
 type Draft=PostInput&{authorId?:string;useAuthorProfile?:boolean;id?:string;revision?:number};
-const blank=():Draft=>({title:'',slug:'',excerpt:'',content:'',category:'Numerology',author:'Density Matrix',coverImage:'',coverAlt:'',status:'draft'});
+const blank=():Draft=>({title:'',slug:'',excerpt:'',content:'',category:'Numerology',author:'Your Matrix Destiny',coverImage:'',coverAlt:'',status:'draft'});
 export default function BlogAdmin(){
  const[authors,setAuthors]=useState<{userId:string;name:string;published:boolean}[]>([]);
  async function loadAuthors(){try{const data=await requestJson<{profiles:{userId:string;name:string;published:boolean}[]}>('/api/admin/profile');setAuthors(data.profiles);}catch(e){setError(e instanceof Error?e.message:'Could not load authors.');}}
